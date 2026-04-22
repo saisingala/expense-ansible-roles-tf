@@ -1,0 +1,8 @@
+# we must pass 2 variables component and environment through commandline
+- name: configure "{{ component }}" server
+  hosts: backend
+  become: yes
+  vars_files:
+  - "variables-{{ environment }}.yaml"
+  roles:
+  - "{{ component }}"
